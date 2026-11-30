@@ -10,7 +10,7 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Leaflet Maps**, **W
 
 1. **Instant Geolocation & Landing**:
    - Captures precise browser latitude, longitude, and reverse-geocodes neighborhood landmarks (e.g., *"Hebbal 3rd Cross, Mysuru"*).
-   - Clean dark-mode UI centered around a giant, pulsing *"Tap to Speak"* microphone button with sound rings.
+   - Clean light-mode UI centered around a giant, pulsing *"Tap to Speak"* microphone button with sound rings.
    - Built-in audio guide button for low-literacy users.
 
 2. **Natural Voice Input & Capture**:
@@ -85,5 +85,53 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Leaflet Maps**, **W
    - Active countdown timer for resolution targets (e.g. 12-24 hours).
    - Flags SLA breaches and enables 1-tap escalation to the Ward Corporator.
 
-
 ---
+
+## 🚀 Running & Building
+
+### Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+For a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+### 🐳 Docker Build & Run
+
+The project includes a multi-stage `Dockerfile` (`node:20-alpine` builder → `nginx:alpine` server), `nginx.conf` (SPA routing + PWA cache headers), and `docker-compose.yml`.
+
+#### Using Docker Compose (recommended)
+
+```bash
+docker compose up --build
+```
+
+The app will be available at `http://localhost:8080`.
+
+To run in the background:
+
+```bash
+docker compose up -d --build
+```
+
+To stop:
+
+```bash
+docker compose down
+```
+
+#### Using Docker CLI directly
+
+```bash
+docker build -t samadhanscan .
+docker run -d -p 8080:80 --name samadhanscan-pwa samadhanscan
+```
