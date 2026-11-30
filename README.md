@@ -9,7 +9,7 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Leaflet Maps**, **W
 ## 🎙️ 5-Step Voice Workflow
 
 1. **Instant Geolocation & Landing**:
-   - Captures precise browser latitude, longitude, and reverse-geocodes neighborhood landmarks (e.g., *"Hebbal 3rd Cross, Mysuru"*).
+   - Captures precise browser latitude, longitude, and reverse-geocodes neighborhood landmarks (e.g., *"Hebbal,Mysuru"*).
    - Clean light-mode UI centered around a giant, pulsing *"Tap to Speak"* microphone button with sound rings.
    - Built-in audio guide button for low-literacy users.
 
