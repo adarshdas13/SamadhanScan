@@ -87,15 +87,3 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Leaflet Maps**, **W
 
 
 ---
-
-## 🚀 Running the App Locally
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run the development server
-npm run dev
-```
-
-Visit `http://localhost:5173/` in your browser.
