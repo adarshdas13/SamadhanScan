@@ -1,6 +1,6 @@
 import { CivicCategory, SeverityUrgency, LanguageCode, ExtractionResult, VoicePresetScenario, LocationData } from '../types/index.ts';
 import { WisprFlowApiClient } from './wisprFlowApiClient';
-import { OpenWhisperService } from './openWhisperService';
+import { OpenVoiceService } from './openVoiceService';
 import { LanguageDetector } from './languageDetector';
 
 interface CategoryDefinition {
@@ -207,18 +207,18 @@ export class WisprFlowEngine {
     let resolvedText = '';
     let noiseDetected = forcedNoiseCheck;
 
-    // 1. Try OpenWhisper / OpenAI Whisper first
+    // 1. Try OpenVoice self-hosted endpoint if configured
     if (typeof audioOrText !== 'string' || audioOrText.startsWith('data:audio') || audioOrText.startsWith('blob:')) {
       try {
-        const whisperResult = await OpenWhisperService.transcribe(audioOrText);
-        if (whisperResult && whisperResult.text.trim()) {
-          resolvedText = whisperResult.text.trim();
+        const openVoiceResult = await OpenVoiceService.transcribeAudio(audioOrText);
+        if (openVoiceResult && openVoiceResult.text.trim()) {
+          resolvedText = openVoiceResult.text.trim();
         }
       } catch (e) {
-        console.warn('Whisper engine attempt:', e);
+        console.warn('OpenVoice engine attempt:', e);
       }
 
-      // 2. Fall back to Wispr Flow Cloud API if Whisper didn't return text
+      // 2. Fall back to Wispr Flow Cloud API if OpenVoice didn't return text
       if (!resolvedText) {
         const cloudResult = await WisprFlowApiClient.transcribeAudio(audioOrText);
         if (cloudResult && cloudResult.text.trim()) {

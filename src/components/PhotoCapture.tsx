@@ -83,16 +83,15 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   return (
     <div className="w-full">
       {selectedPhotoUrl ? (
-        <div className="relative rounded-2xl overflow-hidden border border-brand-500/40 shadow-lg group">
+        <div className="relative rounded-2xl overflow-hidden border border-primary-200 shadow-sm group">
           <img
             src={selectedPhotoUrl}
             alt="Hazard Evidence"
             className="w-full h-40 object-cover"
           />
 
-          {/* GPS Watermark Overlay */}
-          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-2.5 text-left">
-            <div className="flex items-center justify-between text-[10px] text-emerald-400 font-bold mb-0.5">
+          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-2.5 text-left">
+            <div className="flex items-center justify-between text-[10px] text-teal-200 font-bold mb-0.5">
               <span>GPS Watermark Verified</span>
               <span>{new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
@@ -101,44 +100,41 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
             </div>
           </div>
 
-          {/* AI Hazard Badge */}
-          <div className="absolute top-2 left-2 bg-slate-900/90 backdrop-blur-md border border-slate-700 px-2 py-0.5 rounded-lg flex items-center gap-1 text-[10px] text-brand-300 font-bold">
-            <Sparkles className="w-3 h-3 text-brand-400" />
-            <span>AI Verified Evidence</span>
+          <div className="absolute top-2 left-2 bg-surface/95 backdrop-blur-md border border-primary-200 px-2.5 py-0.5 rounded-lg flex items-center gap-1 text-[10px] text-primary-700 font-bold shadow-sm">
+            <Sparkles className="w-3 h-3 text-primary-600" />
+            <span>Verified Evidence</span>
           </div>
 
-          {/* Remove Button */}
           <button
             onClick={removePhoto}
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-black/70 hover:bg-rose-600 text-white transition active:scale-90"
+            className="absolute top-2 right-2 p-1.5 rounded-full bg-surface/90 hover:bg-rose-600 text-rose-600 hover:text-white transition shadow-sm"
             title="Remove Photo"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full py-2.5 px-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 text-slate-300 text-xs font-semibold flex items-center justify-between transition active:scale-98"
+            className="w-full py-3 px-3.5 rounded-2xl bg-primary-50 hover:bg-primary-100 border border-primary-200 text-primary-700 text-xs font-bold flex items-center justify-between transition tap-press"
           >
             <div className="flex items-center gap-2">
-              <Camera className="w-4 h-4 text-brand-400" />
-              <span>फ़ोटो जोड़ें / Add Photo Evidence (Optional)</span>
+              <Camera className="w-4 h-4 text-primary-600" />
+              <span>फ़ोटो जोड़ें / Add Photo Evidence</span>
             </div>
-            <span className="text-[10px] text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">
+            <span className="text-[10px] text-primary-700 bg-surface px-2.5 py-0.5 rounded-full border border-primary-200 font-bold">
               1-Tap Snap
             </span>
           </button>
 
           {isOpen && (
-            <div className="p-3 bg-slate-950/90 border border-slate-800 rounded-2xl space-y-2.5 animate-fade-in">
+            <div className="p-3 bg-subtle border border-line rounded-2xl space-y-2.5 animate-fade-in">
               <div className="grid grid-cols-2 gap-2">
-                {/* Camera / File Input */}
-                <label className="cursor-pointer p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center border border-slate-700 flex flex-col items-center justify-center gap-1.5 transition">
-                  <Camera className="w-5 h-5 text-brand-400" />
-                  <span className="text-[11px] font-bold text-slate-200">
+                <label className="cursor-pointer p-3 rounded-xl bg-surface hover:bg-primary-50 text-center border border-line flex flex-col items-center justify-center gap-1.5 transition shadow-sm">
+                  <Camera className="w-5 h-5 text-primary-600" />
+                  <span className="text-[11px] font-bold text-ink">
                     Camera Snap
                   </span>
                   <input
@@ -150,20 +146,19 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
                   />
                 </label>
 
-                {/* Sample Photo Preset for instant testing */}
                 <button
                   type="button"
                   onClick={useSamplePhoto}
-                  className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center border border-slate-700 flex flex-col items-center justify-center gap-1.5 transition"
+                  className="p-3 rounded-xl bg-surface hover:bg-teal-50 text-center border border-line flex flex-col items-center justify-center gap-1.5 transition shadow-sm"
                 >
-                  <Image className="w-5 h-5 text-emerald-400" />
-                  <span className="text-[11px] font-bold text-slate-200">
+                  <Image className="w-5 h-5 text-teal-600" />
+                  <span className="text-[11px] font-bold text-ink">
                     Use {category} Photo
                   </span>
                 </button>
               </div>
 
-              <div className="text-[10px] text-slate-500 text-center">
+              <div className="text-[10px] text-ink-muted text-center font-medium">
                 Geo-tagged photo helps municipal engineers locate the exact repair point.
               </div>
             </div>

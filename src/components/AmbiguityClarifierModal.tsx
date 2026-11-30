@@ -1,18 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { 
-  HelpCircle, 
-  Droplet, 
-  Construction, 
-  Trash2, 
-  Zap, 
-  Mic, 
+import {
+  HelpCircle,
+  Droplet,
+  Construction,
+  Trash2,
+  Zap,
+  Mic,
   Volume2,
   Dog,
   TreePine,
   Bug,
-  AlertTriangle,
-  Store,
-  Building2
+  AlertTriangle
 } from 'lucide-react';
 import { CivicCategory } from '../types/index.ts';
 import { SpeechService } from '../services/speechService';
@@ -24,15 +22,22 @@ interface AmbiguityClarifierModalProps {
   onCancel: () => void;
 }
 
-const CLARIFICATION_OPTIONS: Array<{ category: CivicCategory; label: string; sub: string; icon: any; color: string }> = [
-  { category: 'Roads & Infrastructure', label: 'सड़क / Roads', sub: 'Pothole, divider, footpath', icon: Construction, color: 'text-amber-400 bg-amber-500/10 border-amber-500/30' },
-  { category: 'Water Supply', label: 'पानी / Water', sub: 'Pipeline leak, supply issue', icon: Droplet, color: 'text-sky-400 bg-sky-500/10 border-sky-500/30' },
-  { category: 'Stray Animals & Cattle', label: 'कुत्ते / Stray Dogs', sub: 'Dog bites, cattle menace', icon: Dog, color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' },
-  { category: 'Sewage & Open Drains', label: 'ड्रेनेज / Manhole', sub: 'Open gutter, overflowing drain', icon: AlertTriangle, color: 'text-purple-400 bg-purple-500/10 border-purple-500/30' },
-  { category: 'Parks, Trees & Horticulture', label: 'पेड़ / Fallen Tree', sub: 'Fallen branch, park garden', icon: TreePine, color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' },
-  { category: 'Public Health & Mosquito Fogging', label: 'मच्छर / Fogging', sub: 'Dengue spray, public health', icon: Bug, color: 'text-teal-400 bg-teal-500/10 border-teal-500/30' },
-  { category: 'Garbage & Sanitation', label: 'कचरा / Garbage', sub: 'Waste dump, foul odor', icon: Trash2, color: 'text-green-400 bg-green-500/10 border-green-500/30' },
-  { category: 'Electricity & Streetlights', label: 'बिजली / Light', sub: 'Dark street, sparking wire', icon: Zap, color: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30' },
+const CLARIFICATION_OPTIONS: Array<{
+  category: CivicCategory;
+  label: string;
+  sub: string;
+  icon: any;
+  cardClass: string;
+  iconColor: string;
+}> = [
+  { category: 'Roads & Infrastructure', label: 'सड़क / Roads', sub: 'Pothole, divider, footpath', icon: Construction, cardClass: 'bg-amber-50 border-amber-200 hover:border-amber-400', iconColor: '#D97706' },
+  { category: 'Water Supply', label: 'पानी / Water', sub: 'Pipeline leak, supply issue', icon: Droplet, cardClass: 'bg-primary-50 border-primary-200 hover:border-primary-500', iconColor: '#4F46E5' },
+  { category: 'Stray Animals & Cattle', label: 'कुत्ते / Stray Dogs', sub: 'Dog bites, cattle menace', icon: Dog, cardClass: 'bg-rose-50 border-rose-200 hover:border-rose-400', iconColor: '#E11D48' },
+  { category: 'Sewage & Open Drains', label: 'ड्रेनेज / Manhole', sub: 'Open gutter, overflowing drain', icon: AlertTriangle, cardClass: 'bg-violet-50 border-violet-200 hover:border-violet-400', iconColor: '#7C3AED' },
+  { category: 'Parks, Trees & Horticulture', label: 'पेड़ / Fallen Tree', sub: 'Fallen branch, park garden', icon: TreePine, cardClass: 'bg-teal-50 border-teal-200 hover:border-teal-500', iconColor: '#0D9488' },
+  { category: 'Public Health & Mosquito Fogging', label: 'मच्छर / Fogging', sub: 'Dengue spray, public health', icon: Bug, cardClass: 'bg-indigo-50 border-indigo-200 hover:border-indigo-400', iconColor: '#4338CA' },
+  { category: 'Garbage & Sanitation', label: 'कचरा / Garbage', sub: 'Waste dump, foul odor', icon: Trash2, cardClass: 'bg-emerald-50 border-emerald-200 hover:border-emerald-400', iconColor: '#059669' },
+  { category: 'Electricity & Streetlights', label: 'बिजली / Light', sub: 'Dark street, sparking wire', icon: Zap, cardClass: 'bg-yellow-50 border-yellow-200 hover:border-yellow-400', iconColor: '#CA8A04' },
 ];
 
 export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = ({
@@ -71,7 +76,7 @@ export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = (
     SpeechService.playChime('beep');
 
     const stopFn = SpeechService.startLiveRecognition(
-      (transcript, isFinal) => {
+      (transcript) => {
         setSpokenCorrection(transcript);
         const t = transcript.toLowerCase();
 
@@ -117,7 +122,7 @@ export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = (
           onSelectCategory('Electricity & Streetlights');
         }
       },
-      (err) => {
+      () => {
         setIsListeningForCorrection(false);
         setSpokenCorrection('');
       },
@@ -130,39 +135,38 @@ export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="bg-civic-card border border-amber-500/40 rounded-3xl p-5 max-w-sm w-full shadow-2xl relative overflow-hidden my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm animate-fade-in overflow-y-auto">
+      <div className="bg-surface border border-line rounded-3xl p-5 max-w-sm w-full shadow-2xl relative overflow-hidden my-auto">
         <div className="relative text-center">
-          <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/20">
+          <div className="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-sm">
             <HelpCircle className="w-6 h-6" />
           </div>
 
-          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20 mb-1.5 inline-block">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 mb-1.5 inline-block">
             Department Clarification
           </span>
 
-          <h3 className="text-base font-extrabold text-white mb-1 leading-snug">
+          <h3 className="text-[17px] font-bold text-ink mb-1 leading-snug">
             यह किस विभाग की समस्या है?
           </h3>
-          <p className="text-xs text-slate-300 font-medium mb-3">
+          <p className="text-xs text-ink-secondary font-medium mb-3">
             Select the municipal department or speak your answer:
           </p>
 
-          <div className="bg-slate-900/80 p-2 rounded-xl border border-slate-800 text-[11px] text-slate-400 mb-3 text-left">
-            <span className="font-semibold text-slate-300">Aapka audio: </span>
-            <span className="italic text-slate-400">&ldquo;{rawText}&rdquo;</span>
+          <div className="bg-subtle p-2.5 rounded-2xl border border-line text-[11px] text-ink-secondary mb-3 text-left">
+            <span className="font-bold text-primary-700">Aapka audio: </span>
+            <span className="italic text-ink-muted">&ldquo;{rawText}&rdquo;</span>
           </div>
 
-          {/* Quick Voice Answer Button */}
           <button
             onClick={startVoiceClarification}
-            className={`w-full mb-3 py-2.5 px-3 rounded-2xl border text-xs font-bold flex items-center justify-center gap-2 transition active:scale-95 ${
+            className={`w-full mb-3 py-2.5 px-3 rounded-2xl border text-xs font-bold flex items-center justify-center gap-2 transition tap-press ${
               isListeningForCorrection
-                ? 'bg-brand-500 text-white border-brand-400 animate-pulse'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                ? 'bg-primary-600 text-white border-primary-700 animate-pulse shadow-md shadow-primary-600/25'
+                : 'bg-primary-50 hover:bg-primary-100 text-primary-700 border-primary-200'
             }`}
           >
-            <Mic className={`w-4 h-4 ${isListeningForCorrection ? 'animate-bounce text-white' : 'text-brand-400'}`} />
+            <Mic className={`w-4 h-4 ${isListeningForCorrection ? 'animate-bounce text-white' : 'text-primary-600'}`} />
             <span>
               {isListeningForCorrection
                 ? 'Listening... Bolen: "Kutte", "Sadak", "Paani", etc.'
@@ -171,26 +175,25 @@ export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = (
           </button>
 
           {spokenCorrection && (
-            <p className="text-xs text-brand-300 font-semibold mb-2">
+            <p className="text-xs text-primary-600 font-semibold mb-2">
               {spokenCorrection}
             </p>
           )}
 
-          {/* Grid of All Municipal Departments */}
-          <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto p-1 mb-3">
+          <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto p-0.5 mb-3">
             {CLARIFICATION_OPTIONS.map((opt) => {
               const Icon = opt.icon;
               return (
                 <button
                   key={opt.category}
                   onClick={() => onSelectCategory(opt.category)}
-                  className={`p-2.5 rounded-xl border text-left transition active:scale-95 hover:border-slate-500 ${opt.color}`}
+                  className={`p-2.5 rounded-2xl border text-left transition tap-press shadow-sm ${opt.cardClass}`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span className="text-xs font-bold text-white truncate">{opt.label}</span>
+                  <div className="flex items-center gap-1.5 mb-0.5">
+                    <Icon className="w-4 h-4 shrink-0" style={{ color: opt.iconColor }} />
+                    <span className="text-xs font-bold text-ink truncate">{opt.label}</span>
                   </div>
-                  <div className="text-[9px] text-slate-400 truncate">{opt.sub}</div>
+                  <div className="text-[10px] text-ink-secondary truncate font-medium">{opt.sub}</div>
                 </button>
               );
             })}
@@ -199,15 +202,15 @@ export const AmbiguityClarifierModal: React.FC<AmbiguityClarifierModalProps> = (
           <div className="flex gap-2">
             <button
               onClick={playVoicePromptAgain}
-              className="p-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center justify-center gap-1"
+              className="px-3.5 py-2.5 rounded-2xl bg-primary-50 hover:bg-primary-100 text-primary-700 border border-primary-200 text-xs font-bold flex items-center justify-center gap-1.5 tap-press"
             >
-              <Volume2 className="w-3.5 h-3.5 text-brand-400" />
+              <Volume2 className="w-3.5 h-3.5 text-primary-600" />
               <span>Suno</span>
             </button>
 
             <button
               onClick={onCancel}
-              className="flex-1 p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs font-semibold border border-slate-700"
+              className="flex-1 py-2.5 rounded-2xl bg-subtle hover:bg-line text-ink-secondary text-xs font-bold border border-line tap-press"
             >
               Cancel
             </button>

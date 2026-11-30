@@ -31,15 +31,15 @@ interface VoiceHeroProps {
 }
 
 const CIVIC_CHIPS = [
-  { name: 'Pothole & Roads', icon: Construction, color: '#FF9500', bg: 'bg-[#FFF7ED]', border: 'border-[#FFEDD5]' },
-  { name: 'Water Pipe Leak', icon: Droplet, color: '#007AFF', bg: 'bg-[#F0F7FF]', border: 'border-[#BAE0FF]' },
-  { name: 'Stray Dog Menace', icon: Dog, color: '#FF3B30', bg: 'bg-[#FFF1F0]', border: 'border-[#FFCCC7]' },
-  { name: 'Fallen Tree Branch', icon: TreePine, color: '#34C759', bg: 'bg-[#F6FFED]', border: 'border-[#D9F7BE]' },
-  { name: 'Open Drain / Manhole', icon: AlertTriangle, color: '#AF52DE', bg: 'bg-[#F9F0FF]', border: 'border-[#EFDBFF]' },
-  { name: 'Garbage Dump', icon: Trash2, color: '#13C2C2', bg: 'bg-[#E6FFFB]', border: 'border-[#B5F5EC]' },
-  { name: 'Streetlight & Wire', icon: Zap, color: '#FAAD14', bg: 'bg-[#FFFBE6]', border: 'border-[#FFE58F]' },
-  { name: 'Mosquito Fogging', icon: Bug, color: '#722ED1', bg: 'bg-[#F9F0FF]', border: 'border-[#EFDBFF]' },
-  { name: 'Footpath Block', icon: Store, color: '#FA8C16', bg: 'bg-[#FFF7E6]', border: 'border-[#FFD591]' },
+  { name: 'Pothole & Roads', icon: Construction, color: '#D97706', bg: 'bg-amber-50', border: 'border-amber-200' },
+  { name: 'Water Pipe Leak', icon: Droplet, color: '#4F46E5', bg: 'bg-primary-50', border: 'border-primary-200' },
+  { name: 'Stray Dog Menace', icon: Dog, color: '#E11D48', bg: 'bg-rose-50', border: 'border-rose-200' },
+  { name: 'Fallen Tree Branch', icon: TreePine, color: '#0D9488', bg: 'bg-teal-50', border: 'border-teal-200' },
+  { name: 'Open Drain / Manhole', icon: AlertTriangle, color: '#7C3AED', bg: 'bg-violet-50', border: 'border-violet-200' },
+  { name: 'Garbage Dump', icon: Trash2, color: '#059669', bg: 'bg-emerald-50', border: 'border-emerald-200' },
+  { name: 'Streetlight & Wire', icon: Zap, color: '#CA8A04', bg: 'bg-yellow-50', border: 'border-yellow-200' },
+  { name: 'Mosquito Fogging', icon: Bug, color: '#4338CA', bg: 'bg-indigo-50', border: 'border-indigo-200' },
+  { name: 'Footpath Block', icon: Store, color: '#EA580C', bg: 'bg-orange-50', border: 'border-orange-200' },
 ];
 
 export const VoiceHero: React.FC<VoiceHeroProps> = ({
@@ -107,22 +107,20 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
   };
 
   const stopRecordingAndProcess = async (overrideText?: string) => {
-    if (stopRecognitionRef.current) { 
-      stopRecognitionRef.current(); 
-      stopRecognitionRef.current = null; 
+    if (stopRecognitionRef.current) {
+      stopRecognitionRef.current();
+      stopRecognitionRef.current = null;
     }
-    if (stopMeteringRef.current) { 
-      stopMeteringRef.current(); 
-      stopMeteringRef.current = null; 
+    if (stopMeteringRef.current) {
+      stopMeteringRef.current();
+      stopMeteringRef.current = null;
     }
-    if (animationFrameRef.current) { 
-      cancelAnimationFrame(animationFrameRef.current); 
-      animationFrameRef.current = null; 
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
     }
 
     const recordedAudioUrl = await AudioRecorderService.stopRecording();
-    
-    // Check overrideText first, then the latest ref, then the state
     const textToProcess = (overrideText || latestTranscriptRef.current || liveTranscript).trim();
 
     setVoiceState('processing');
@@ -132,8 +130,6 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
       if (textToProcess) {
         onVoiceCaptured(textToProcess, false, recordedAudioUrl);
       } else {
-        // Fallback: if audio was recorded or user pressed mic but speech recognition had low confidence,
-        // create a general municipal inquiry so the user is never stranded with an unresponsive button
         onVoiceCaptured('Roads, water, sanitation, and street municipal issue in locality', false, recordedAudioUrl);
       }
     }, 500);
@@ -156,24 +152,24 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
   return (
     <div className="flex flex-col items-center w-full max-w-md mx-auto px-5 pt-6 pb-24 select-none">
 
-      {/* ── Apple Clean Light Card Header with Blue Gradient Accent ─ */}
-      <div className="w-full bg-[#FFFFFF] rounded-[24px] p-5 shadow-sm border border-[#E1EFFF] text-center mb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F7FF] border border-[#BAE0FF] mb-2.5">
-          <MapPin size={12} className="text-[#007AFF]" />
-          <span className="text-[12px] font-bold text-[#004EA3]">
+      {/* Hero Header Card */}
+      <div className="w-full bg-surface rounded-3xl p-5 shadow-sm border border-line text-center mb-6">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 border border-primary-200 mb-2.5">
+          <MapPin size={12} className="text-primary-600" />
+          <span className="text-[12px] font-bold text-primary-700">
             {location ? (location.neighborhood || location.city) : 'Detecting your locality...'}
           </span>
         </div>
 
-        <h2 className="text-[24px] font-bold text-[#000000] tracking-tight leading-tight">
+        <h2 className="text-[24px] font-extrabold text-ink tracking-tight leading-tight">
           {isListening
             ? 'Listening to complaint...'
             : isAnalyzing
               ? 'Analyzing grievance...'
               : 'What would you like to report?'}
         </h2>
-        
-        <p className="text-[13px] text-[#3C3C43] mt-1.5 font-medium leading-relaxed max-w-xs mx-auto">
+
+        <p className="text-[13px] text-ink-secondary mt-1.5 font-medium leading-relaxed max-w-xs mx-auto">
           {isListening
             ? 'Speak freely in Hindi, Kannada, Tamil, Telugu, or English'
             : isAnalyzing
@@ -182,36 +178,33 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
         </p>
       </div>
 
-      {/* ── Apple Large Reactive Mic CTA with Layered Blue Tints ─ */}
+      {/* Centered Microphone Button */}
       <div className="relative flex items-center justify-center my-4">
-        
-        {/* Soft Blue Ripple Wave Rings */}
         {isListening && (
           <>
-            <span className="absolute w-48 h-48 rounded-full border-2 border-[#007AFF]/40 bg-[#007AFF]/5 animate-ping" style={{ animationDuration: '2.2s' }} />
-            <span className="absolute w-60 h-60 rounded-full border border-[#007AFF]/20 animate-ping" style={{ animationDuration: '2.8s', animationDelay: '0.4s' }} />
+            <span className="absolute w-48 h-48 rounded-full border-2 border-primary-500/40 bg-primary-500/5 animate-ping" style={{ animationDuration: '2.2s' }} />
+            <span className="absolute w-60 h-60 rounded-full border border-primary-500/20 animate-ping" style={{ animationDuration: '2.8s', animationDelay: '0.4s' }} />
           </>
         )}
 
-        {/* Ambient Subtle Shadow Tints */}
         <div className={`absolute rounded-full blur-2xl transition-all duration-700 ${
           isListening
-            ? 'w-48 h-48 bg-[#007AFF]/25 animate-pulse'
+            ? 'w-48 h-48 bg-primary-500/25 animate-pulse'
             : isAnalyzing
-              ? 'w-44 h-44 bg-[#007AFF]/15 animate-pulse'
-              : 'w-40 h-40 bg-[#007AFF]/10'
+              ? 'w-44 h-44 bg-primary-500/15 animate-pulse'
+              : 'w-40 h-40 bg-primary-500/10'
         }`} />
 
         <button
           onClick={handleMicToggle}
           disabled={isAnalyzing}
           aria-label={isListening ? 'Stop' : 'Tap to speak'}
-          className={`relative z-10 w-36 h-36 rounded-full flex flex-col items-center justify-center gap-1.5 transition-all duration-200 ios-press ${
+          className={`relative z-10 w-36 h-36 rounded-full flex flex-col items-center justify-center gap-1.5 transition-all duration-200 tap-press ${
             isListening
-              ? 'bg-[#FF3B30] text-white shadow-xl shadow-[#FF3B30]/35 border-4 border-white'
+              ? 'bg-rose-600 text-white shadow-xl shadow-rose-600/30 border-4 border-surface'
               : isAnalyzing
-                ? 'bg-gradient-to-tr from-[#007AFF] to-[#38A7F6] text-white opacity-90 border-4 border-white'
-                : 'bg-gradient-to-tr from-[#007AFF] via-[#0062CC] to-[#007AFF] hover:from-[#0062CC] hover:to-[#004EA3] text-white shadow-xl shadow-[#007AFF]/35 border-4 border-white'
+                ? 'bg-gradient-to-tr from-primary-600 to-primary-500 text-white opacity-90 border-4 border-surface'
+                : 'bg-gradient-to-tr from-primary-700 via-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white shadow-xl shadow-primary-600/30 border-4 border-surface'
           }`}
         >
           {isListening ? (
@@ -228,26 +221,25 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
         </button>
       </div>
 
-      {/* ── Active Listening Waveform & Real-time Transcript ── */}
+      {/* Live Waveform & Transcript */}
       {isListening && (
-        <div className="w-full bg-[#FFFFFF] border border-[#BAE0FF] rounded-[22px] p-4 mb-6 shadow-sm animate-fade-in">
+        <div className="w-full bg-surface border border-primary-200 rounded-[22px] p-4 mb-6 shadow-sm animate-fade-in">
           <div className="flex items-center justify-between mb-3 px-1">
-            <span className="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-primary-600 uppercase tracking-wider">
               Live Voice Feed
             </span>
-            <span className="text-[11px] font-semibold text-[#34C759] bg-[#E8F9ED] px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
               Recording
             </span>
           </div>
 
-          {/* Waveform Bars */}
           <div className="flex items-end justify-center gap-1.5 h-10 mb-3">
             {[...Array(20)].map((_, i) => {
               const h = Math.max(15, Math.min(100, (audioLevel * (1 + Math.sin(i * 0.8))) % 100));
               return (
                 <div
                   key={i}
-                  className="w-1.5 rounded-full bg-[#007AFF] transition-all duration-100"
+                  className="w-1.5 rounded-full bg-primary-600 transition-all duration-100"
                   style={{ height: `${h}%` }}
                 />
               );
@@ -255,23 +247,23 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
           </div>
 
           {liveTranscript ? (
-            <p className="text-[14px] text-[#000000] font-semibold bg-[#F0F7FF] border border-[#BAE0FF] rounded-[14px] px-3.5 py-2.5 text-center leading-relaxed">
+            <p className="text-[14px] text-ink font-semibold bg-primary-50 border border-primary-200 rounded-2xl px-3.5 py-2.5 text-center leading-relaxed">
               &ldquo;{liveTranscript}&rdquo;
             </p>
           ) : (
-            <p className="text-[13px] text-[#8E8E93] text-center font-medium">Listening for your complaint...</p>
+            <p className="text-[13px] text-ink-muted text-center font-medium">Listening for your complaint...</p>
           )}
         </div>
       )}
 
-      {/* ── Quick Issue Chips (High Contrast Light Badges) ──── */}
+      {/* Quick Issue Chips */}
       {!isListening && !isAnalyzing && (
         <div className="w-full mb-6">
           <div className="flex items-center justify-between mb-2.5 px-1">
-            <span className="text-[11px] font-bold text-[#8E8E93] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
               Common Locality Issues
             </span>
-            <span className="text-[11px] font-bold text-[#007AFF]">Any Language</span>
+            <span className="text-[11px] font-bold text-primary-600">Any Language</span>
           </div>
 
           <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
@@ -283,7 +275,7 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
                   className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-[12px] font-bold whitespace-nowrap shrink-0 shadow-sm ${chip.bg} ${chip.border}`}
                 >
                   <Icon size={14} style={{ color: chip.color }} />
-                  <span className="text-[#000000]">{chip.name}</span>
+                  <span className="text-ink">{chip.name}</span>
                 </div>
               );
             })}
@@ -291,15 +283,15 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
         </div>
       )}
 
-      {/* ── Sample Scenarios (Collapsible Light Inset) ──────── */}
+      {/* Sample Scenarios */}
       {!isListening && !isAnalyzing && (
         <div className="w-full">
           <button
             onClick={() => setShowPresets(v => !v)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-[18px] bg-[#FFFFFF] border border-[#E5E5EA] text-[13px] font-bold text-[#3C3C43] hover:text-[#000000] ios-press transition shadow-sm"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-surface border border-line text-[13px] font-bold text-ink-secondary hover:text-ink tap-press transition shadow-sm"
           >
             <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-[#007AFF]" />
+              <Sparkles size={14} className="text-primary-600" />
               <span>Test sample civic complaints</span>
             </div>
             {showPresets ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -314,18 +306,18 @@ export const VoiceHero: React.FC<VoiceHeroProps> = ({
                     key={preset.id}
                     onClick={() => handleRunPreset(preset)}
                     disabled={isAnalyzing}
-                    className={`w-full text-left p-3.5 rounded-[18px] border flex items-start gap-3 transition ios-press shadow-sm ${
+                    className={`w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 transition tap-press shadow-sm ${
                       isSelected
-                        ? 'bg-[#E1EFFF] border-[#007AFF]'
-                        : 'bg-[#FFFFFF] border-[#E5E5EA] hover:bg-[#F0F7FF]'
+                        ? 'bg-primary-50 border-primary-500'
+                        : 'bg-surface border-line hover:bg-primary-50/50'
                     }`}
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#E1EFFF] text-[#007AFF] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-7 h-7 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
                       <Play size={12} className="fill-current ml-0.5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-bold text-[#000000] mb-0.5">{preset.title}</p>
-                      <p className="text-[12px] text-[#3C3C43] line-clamp-1 italic">
+                      <p className="text-[13px] font-bold text-ink mb-0.5">{preset.title}</p>
+                      <p className="text-[12px] text-ink-secondary line-clamp-1 italic">
                         &ldquo;{preset.transcript}&rdquo;
                       </p>
                     </div>

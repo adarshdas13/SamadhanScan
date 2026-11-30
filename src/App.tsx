@@ -11,7 +11,6 @@ import { PermissionModal } from './components/PermissionModal';
 import { ProfileScreen } from './components/ProfileScreen';
 import { FullscreenMapScreen } from './components/FullscreenMapScreen';
 import { BottomNav, NavTab } from './components/BottomNav';
-import { ThemeProvider } from './services/themeContext';
 import { LocationData, ExtractionResult, Ticket, CivicCategory } from './types/index.ts';
 import { GeolocationService } from './services/geolocationService';
 import { WisprFlowEngine } from './services/wisprFlowEngine.ts';
@@ -190,7 +189,7 @@ export const App: React.FC = () => {
   const showVerificationCard = activeTab === 'report' && !!currentExtraction;
 
   return (
-    <div className="min-h-screen bg-[#F2F2F7] text-[#000000] flex flex-col font-sans selection:bg-[#BAE0FF]">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans selection:bg-primary-100">
 
       {/* ── Permission Onboarding ───────────────────────── */}
       <PermissionModal

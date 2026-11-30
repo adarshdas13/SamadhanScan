@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { MapPin, Navigation } from 'lucide-react';
+import { Navigation } from 'lucide-react';
 import { LocationData } from '../types';
 
 interface InteractiveMapProps {
@@ -23,7 +23,6 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    // Check if map already initialized
     if (!mapInstanceRef.current) {
       const map = L.map(mapContainerRef.current, {
         center: [location.latitude, location.longitude],
@@ -35,19 +34,17 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         scrollWheelZoom: false
       });
 
-      // Free standard OpenStreetMap tiles
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap contributors',
       }).addTo(map);
 
-      // Custom pulsing civic Pin icon
       const customIcon = L.divIcon({
         className: 'custom-civic-pin',
         html: `
           <div style="position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
-            <div style="position: absolute; width: 36px; height: 36px; background: rgba(249, 115, 22, 0.4); border-radius: 50%; animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-            <div style="width: 28px; height: 28px; background: #f97316; border: 3px solid #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+            <div style="position: absolute; width: 36px; height: 36px; background: rgba(79, 70, 229, 0.35); border-radius: 50%; animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+            <div style="width: 26px; height: 26px; background: #4F46E5; border: 3px solid #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
               <div style="width: 8px; height: 8px; background: #ffffff; border-radius: 50%;"></div>
             </div>
           </div>
@@ -76,32 +73,26 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       mapInstanceRef.current = map;
       markerRef.current = marker;
     } else {
-      // Update existing instance
       mapInstanceRef.current.setView([location.latitude, location.longitude], 16);
       if (markerRef.current) {
         markerRef.current.setLatLng([location.latitude, location.longitude]);
       }
     }
-
-    return () => {
-      // Map instance will be garbage collected or handled
-    };
   }, [location.latitude, location.longitude, interactive, onLocationChange]);
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-civic-border/80 shadow-inner group">
+    <div className="relative rounded-2xl overflow-hidden border border-primary-200 shadow-sm group">
       <div ref={mapContainerRef} className={`w-full ${heightClass} z-0`} />
-      
-      {/* Location Badge overlay */}
+
       <div className="absolute top-2.5 left-2.5 right-2.5 z-10 pointer-events-none">
-        <div className="bg-civic-dark/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1.5 rounded-xl flex items-center justify-between shadow-lg">
+        <div className="bg-surface/92 backdrop-blur-md border border-line px-2.5 py-1.5 rounded-xl flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-1.5 truncate">
-            <Navigation className="w-3.5 h-3.5 text-brand-400 shrink-0 fill-brand-400/20" />
-            <span className="text-[11px] font-semibold text-slate-200 truncate">
+            <Navigation className="w-3.5 h-3.5 text-primary-600 shrink-0 fill-primary-500/15" />
+            <span className="text-[11px] font-bold text-ink truncate">
               {location.neighborhood}
             </span>
           </div>
-          <span className="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded border border-slate-700 font-mono shrink-0">
+          <span className="text-[10px] bg-primary-50 text-primary-700 px-1.5 py-0.5 rounded border border-primary-200 font-mono font-semibold shrink-0">
             {location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}
           </span>
         </div>
@@ -109,7 +100,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
       {interactive && (
         <div className="absolute bottom-2 right-2 z-10 pointer-events-none">
-          <span className="text-[9px] bg-slate-900/90 text-slate-400 px-2 py-0.5 rounded-full border border-slate-800">
+          <span className="text-[10px] font-semibold bg-surface/90 text-ink-secondary px-2.5 py-0.5 rounded-full border border-line shadow-sm">
             Tap map to adjust pin
           </span>
         </div>

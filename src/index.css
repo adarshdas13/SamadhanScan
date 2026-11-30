@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color-scheme: light;
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: #F2F2F7;
-    color: #000000;
+    background-color: #F7F8FA;
+    color: #111827;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -21,48 +21,29 @@
   }
 }
 
-/* Apple iOS Light Frosted Navigation & Header */
-.ios-light-header {
-  background-color: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 0.5px solid rgba(60, 60, 67, 0.15);
-}
-
-.ios-light-nav {
+.frosted-bar {
   background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 0.5px solid rgba(60, 60, 67, 0.18);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
 
-/* Apple iOS Light Inset Card */
-.ios-light-card {
-  background-color: #FFFFFF;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 122, 255, 0.08);
-  box-shadow: 0 4px 16px -2px rgba(0, 122, 255, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-}
-
-.ios-light-card-subtle {
-  background-color: #F0F7FF;
-  border-radius: 16px;
-  border: 1px solid rgba(0, 122, 255, 0.12);
-}
-
-/* Leaflet iOS-themed container */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  background: #E5E5EA !important;
+  background: #EAECEF !important;
   font-family: inherit;
 }
 
-/* Clean Apple Press Feel */
-.ios-press {
-  transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.12s ease;
+.custom-civic-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.ios-press:active {
+
+.tap-press {
+  transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease;
+}
+.tap-press:active {
   transform: scale(0.97);
-  opacity: 0.85;
+  opacity: 0.9;
 }

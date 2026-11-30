@@ -32,19 +32,18 @@ export const GrievanceSlipModal: React.FC<GrievanceSlipModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto animate-fade-in">
-      <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full shadow-2xl relative overflow-hidden my-auto">
-        {/* Top Control Bar */}
-        <div className="p-3 bg-slate-950 flex items-center justify-between border-b border-slate-800">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
-            <FileText className="w-4 h-4 text-brand-400" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm overflow-y-auto animate-fade-in">
+      <div className="bg-surface border border-line rounded-3xl max-w-sm w-full shadow-2xl relative overflow-hidden my-auto">
+        <div className="p-3.5 bg-subtle flex items-center justify-between border-b border-line">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
+            <FileText className="w-4 h-4 text-primary-600" />
             <span>Official Citizen Grievance Slip</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white"
+            className="p-1.5 rounded-full bg-line text-ink-secondary hover:text-ink"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -136,11 +135,10 @@ export const GrievanceSlipModal: React.FC<GrievanceSlipModalProps> = ({
           </div>
         </div>
 
-        {/* Modal Bottom Buttons */}
-        <div className="p-3 bg-slate-950 flex gap-2 border-t border-slate-800">
+        <div className="p-3.5 bg-subtle flex gap-2 border-t border-line">
           <button
             onClick={handlePrint}
-            className="flex-1 py-2.5 px-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95"
+            className="flex-1 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition tap-press shadow-sm"
           >
             <Printer className="w-4 h-4" />
             <span>Print / Save PDF</span>
@@ -148,7 +146,7 @@ export const GrievanceSlipModal: React.FC<GrievanceSlipModalProps> = ({
 
           <button
             onClick={onClose}
-            className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+            className="py-2.5 px-4 rounded-xl bg-line hover:bg-slate-300 text-ink-secondary text-xs font-bold transition tap-press"
           >
             Close
           </button>

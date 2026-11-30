@@ -1,15 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { 
-  MapPin, 
-  Layers, 
-  Navigation2, 
-  Share2, 
+import {
+  MapPin,
+  Layers,
+  Navigation2,
+  Share2,
   X,
-  Flame,
-  CheckCircle2,
-  Clock,
-  Building2
+  Flame
 } from 'lucide-react';
 import { Ticket, LocationData } from '../types';
 import { TicketStore } from '../services/ticketStore';
@@ -21,15 +18,15 @@ interface FullscreenMapScreenProps {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'Roads & Infrastructure': '#FF9500',
-  'Water Supply': '#007AFF',
-  'Sewage & Open Drains': '#AF52DE',
-  'Garbage & Sanitation': '#13C2C2',
-  'Electricity & Streetlights': '#FAAD14',
-  'Stray Animals & Cattle': '#FF3B30',
-  'Parks, Trees & Horticulture': '#34C759',
-  'Public Health & Mosquito Fogging': '#722ED1',
-  'Encroachment & Footpath Obstruction': '#FA8C16',
+  'Roads & Infrastructure': '#D97706',
+  'Water Supply': '#4F46E5',
+  'Sewage & Open Drains': '#7C3AED',
+  'Garbage & Sanitation': '#0D9488',
+  'Electricity & Streetlights': '#CA8A04',
+  'Stray Animals & Cattle': '#E11D48',
+  'Parks, Trees & Horticulture': '#059669',
+  'Public Health & Mosquito Fogging': '#4338CA',
+  'Encroachment & Footpath Obstruction': '#EA580C',
 };
 
 export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
@@ -55,7 +52,6 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
   const centerLat = userLocation?.latitude || 12.3654;
   const centerLng = userLocation?.longitude || 76.6192;
 
-  // Initialize Map with 100% Free OpenStreetMap
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
@@ -86,7 +82,6 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
     };
   }, []);
 
-  // Update Markers
   useEffect(() => {
     const map = mapInstanceRef.current;
     const markerGroup = markersLayerRef.current;
@@ -94,14 +89,13 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
 
     markerGroup.clearLayers();
 
-    // User Location Blue Pin
     if (userLocation) {
       const userIcon = L.divIcon({
         className: 'user-loc-pin',
         html: `
           <div style="position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-            <div style="position: absolute; width: 32px; height: 32px; background: rgba(0, 122, 255, 0.35); border-radius: 50%; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-            <div style="width: 18px; height: 18px; background: #007AFF; border: 3px solid #ffffff; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.25);"></div>
+            <div style="position: absolute; width: 32px; height: 32px; background: rgba(79, 70, 229, 0.35); border-radius: 50%; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+            <div style="width: 18px; height: 18px; background: #4F46E5; border: 3px solid #ffffff; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.25);"></div>
           </div>
         `,
         iconSize: [32, 32],
@@ -113,9 +107,8 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
         .addTo(markerGroup);
     }
 
-    // Tickets Markers
     filteredTickets.forEach((ticket) => {
-      const pinColor = CATEGORY_COLORS[ticket.category] || '#007AFF';
+      const pinColor = CATEGORY_COLORS[ticket.category] || '#4F46E5';
       const isHigh = ticket.urgency === 'High';
       const isResolved = ticket.status === 'Resolved';
 
@@ -127,7 +120,7 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
             <div style="
               width: ${isHigh ? '28px' : '24px'}; 
               height: ${isHigh ? '28px' : '24px'}; 
-              background: ${isResolved ? '#34C759' : pinColor}; 
+              background: ${isResolved ? '#0D9488' : pinColor}; 
               border: 2.5px solid #ffffff; 
               border-radius: 50%; 
               display: flex; 
@@ -159,17 +152,15 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
 
   return (
     <div className="relative w-full h-[calc(100vh-7.5rem)] flex flex-col overflow-hidden">
-      
-      {/* ── Apple Light Floating Card ──────────────────────── */}
       <div className="absolute top-3 left-3 right-3 z-20 flex flex-col gap-2 pointer-events-auto">
-        <div className="flex items-center justify-between bg-[#FFFFFF] px-4 py-2.5 rounded-[20px] shadow-md border border-[#E1EFFF]">
+        <div className="flex items-center justify-between bg-surface px-4 py-2.5 rounded-2xl shadow-md border border-line">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#F0F7FF] text-[#007AFF] border border-[#BAE0FF] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-primary-50 text-primary-600 border border-primary-200 flex items-center justify-center">
               <Layers size={16} />
             </div>
             <div>
-              <h2 className="text-[13px] font-bold text-[#000000] leading-tight">Civic Incidents</h2>
-              <p className="text-[11px] text-[#64748B] leading-none mt-0.5">
+              <h2 className="text-[13px] font-bold text-ink leading-tight">Civic Incidents</h2>
+              <p className="text-[11px] text-ink-muted leading-none mt-0.5">
                 {filteredTickets.length} reports on map
               </p>
             </div>
@@ -178,10 +169,10 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={() => setOnlyUrgent(!onlyUrgent)}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-bold transition ios-press ${
+              className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-bold transition tap-press ${
                 onlyUrgent
-                  ? 'bg-[#FF3B30] text-white shadow-md'
-                  : 'bg-[#F1F5F9] text-[#64748B] hover:text-[#000000]'
+                  ? 'bg-rose-600 text-white shadow-md'
+                  : 'bg-subtle text-ink-secondary hover:text-ink'
               }`}
             >
               <Flame size={13} />
@@ -190,7 +181,7 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
 
             <button
               onClick={recenter}
-              className="p-2 rounded-full bg-[#F0F7FF] text-[#007AFF] hover:bg-[#E1EFFF] border border-[#BAE0FF] ios-press transition"
+              className="p-2 rounded-full bg-primary-50 text-primary-600 hover:bg-primary-100 border border-primary-200 tap-press transition"
               title="Locate me"
             >
               <Navigation2 size={15} />
@@ -198,7 +189,6 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
           </div>
         </div>
 
-        {/* Categories Bar */}
         <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
           {availableCategories.map((cat) => {
             const isSelected = selectedCategory === cat;
@@ -206,10 +196,10 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold whitespace-nowrap transition ios-press shadow-sm ${
+                className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold whitespace-nowrap transition tap-press shadow-sm ${
                   isSelected
-                    ? 'bg-[#007AFF] text-white shadow-sm'
-                    : 'bg-[#FFFFFF] text-[#475569] hover:text-[#000000] border border-[#E2E8F0]'
+                    ? 'bg-primary-600 text-white shadow-sm'
+                    : 'bg-surface text-ink-secondary hover:text-ink border border-line'
                 }`}
               >
                 {cat}
@@ -219,58 +209,56 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
         </div>
       </div>
 
-      {/* Free OSM Map Element */}
       <div ref={mapContainerRef} className="w-full h-full z-0" />
 
-      {/* ── Apple Ticket Detail Card Preview ─────────────────── */}
       {selectedTicket && (
         <div className="absolute bottom-3 left-3 right-3 z-30 pointer-events-auto animate-slide-up">
-          <div className="bg-[#FFFFFF] rounded-[24px] p-4 shadow-xl border border-[#E1EFFF] space-y-3">
+          <div className="bg-surface rounded-3xl p-4 shadow-xl border border-line space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-mono font-bold text-[#64748B]">
+                  <span className="text-[11px] font-mono font-bold text-ink-muted">
                     {selectedTicket.trackingId}
                   </span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
-                    selectedTicket.urgency === 'High' 
-                      ? 'bg-[#FFF1F0] text-[#FF3B30] border-[#FFCCC7]' 
-                      : 'bg-[#FFF7E6] text-[#FA8C16] border-[#FFD591]'
+                    selectedTicket.urgency === 'High'
+                      ? 'bg-rose-50 text-rose-600 border-rose-200'
+                      : 'bg-amber-50 text-amber-700 border-amber-200'
                   }`}>
                     {selectedTicket.urgency}
                   </span>
-                  <span className="text-[10px] text-[#34C759] bg-[#F6FFED] px-2 py-0.5 rounded-full font-bold border border-[#D9F7BE]">
+                  <span className="text-[10px] text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full font-bold border border-teal-200">
                     {selectedTicket.status}
                   </span>
                 </div>
-                <h3 className="text-[15px] font-bold text-[#000000] truncate">
+                <h3 className="text-[15px] font-bold text-ink truncate">
                   {selectedTicket.specificIssueTitle}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedTicket(null)}
-                className="w-7 h-7 rounded-full bg-[#F1F5F9] flex items-center justify-center text-[#64748B] hover:text-[#000000]"
+                className="w-7 h-7 rounded-full bg-subtle flex items-center justify-center text-ink-secondary hover:text-ink"
               >
                 <X size={14} />
               </button>
             </div>
 
-            <p className="text-[13px] text-[#1E293B] bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-[14px] leading-relaxed line-clamp-2 italic">
+            <p className="text-[13px] text-ink-secondary bg-subtle border border-line p-3 rounded-2xl leading-relaxed line-clamp-2 italic">
               &ldquo;{selectedTicket.rawTranscript}&rdquo;
             </p>
 
-            <div className="flex items-center justify-between text-[12px] text-[#64748B] pt-1">
+            <div className="flex items-center justify-between text-[12px] text-ink-muted pt-1">
               <div className="flex items-center gap-1.5 truncate max-w-[190px]">
-                <MapPin size={13} className="text-[#007AFF] shrink-0" />
+                <MapPin size={13} className="text-primary-600 shrink-0" />
                 <span className="truncate font-medium">{selectedTicket.location.neighborhood}</span>
               </div>
-              
+
               <button
                 onClick={() => {
                   const url = TicketStore.getWhatsAppDispatchUrl(selectedTicket);
                   window.open(url, '_blank');
                 }}
-                className="flex items-center gap-1.5 text-[#34C759] font-bold bg-[#F6FFED] hover:bg-[#D9F7BE] border border-[#B7EB8F] px-3.5 py-1.5 rounded-[12px] ios-press transition"
+                className="flex items-center gap-1.5 text-teal-700 font-bold bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-1.5 rounded-xl tap-press transition"
               >
                 <Share2 size={12} />
                 <span>WhatsApp</span>
@@ -280,12 +268,11 @@ export const FullscreenMapScreen: React.FC<FullscreenMapScreenProps> = ({
         </div>
       )}
 
-      {/* Tap hint */}
       {!selectedTicket && (
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-          <div className="bg-[#FFFFFF]/95 backdrop-blur-md px-4 py-2 rounded-full shadow-md flex items-center gap-2 border border-[#E1EFFF]">
-            <span className="w-2 h-2 rounded-full bg-[#007AFF] animate-pulse"></span>
-            <span className="text-[12px] font-semibold text-[#334155]">
+          <div className="frosted-bar px-4 py-2 rounded-full shadow-md flex items-center gap-2 border border-line">
+            <span className="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></span>
+            <span className="text-[12px] font-semibold text-ink-secondary">
               Tap any pin for incident details
             </span>
           </div>
