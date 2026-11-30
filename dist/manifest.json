@@ -1,0 +1,17 @@
+{
+  "short_name": "SamadhanScan",
+  "name": "SamadhanScan - समाधान स्कैन Civic Voice",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0c0e14",
+  "theme_color": "#f97316",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "description": "Voice-first municipal grievance reporting PWA for Indian citizens in regional languages and Hinglish"
+}
